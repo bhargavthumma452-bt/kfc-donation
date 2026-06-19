@@ -510,24 +510,10 @@ th {
           <h1>Krishna Nagar Festive Committee</h1>
           <p class="muted">Donation collection register for committee admins.</p>
 
-          <form id="login-form" class="stacked-form">
-            <label>
-              Admin ID
-              <input id="admin-id" type="text" autocomplete="username" placeholder="admin" required />
-            </label>
-            <label>
-              Password
-              <input
-                id="admin-password"
-                type="password"
-                autocomplete="current-password"
-                placeholder="kfc2026"
-                required
-              />
-            </label>
-            <button class="primary-button" type="submit">Login</button>
-            <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
-          </form>
+          <div class="stacked-form">
+            <button class="primary-button" id="public-open-button" type="button">Open Donation Register</button>
+            <p class="form-status">Public demo page. Do not enter real private donor data here.</p>
+          </div>
         </div>
       </section>
 
@@ -714,13 +700,10 @@ th {
     <script>
 const DONATION_KEY = "kfcDonations";
 const SESSION_KEY = "kfcAdminSession";
-const ADMIN_ID = "admin";
-const ADMIN_PASSWORD = "kfc2026";
 
 const loginScreen = document.querySelector("#login-screen");
 const dashboard = document.querySelector("#dashboard");
-const loginForm = document.querySelector("#login-form");
-const loginStatus = document.querySelector("#login-status");
+const publicOpenButton = document.querySelector("#public-open-button");
 const donorForm = document.querySelector("#donor-form");
 const donorStatus = document.querySelector("#donor-status");
 const donorTable = document.querySelector("#donor-table");
@@ -964,18 +947,8 @@ function sendWhatsAppThanks() {
   window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(message)}`, "_blank");
 }
 
-loginForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const id = document.querySelector("#admin-id").value.trim();
-  const password = document.querySelector("#admin-password").value;
-
-  if (id !== ADMIN_ID || password !== ADMIN_PASSWORD) {
-    loginStatus.textContent = "Use admin / kfc2026.";
-    return;
-  }
-
+publicOpenButton.addEventListener("click", () => {
   localStorage.setItem(SESSION_KEY, "true");
-  loginForm.reset();
   showApp();
 });
 
